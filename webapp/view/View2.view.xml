@@ -6,7 +6,7 @@
     controllerName="ey.sd.sls.controller.View2"
 >
     <Page
-        title="View 2"
+        title="View 2_"
         showNavButton="true"
         navButtonPress="onBack"
     >
