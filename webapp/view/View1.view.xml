@@ -1,0 +1,124 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="ey.sd.sls.controller.View1"
+>
+    <Page title="View 1">
+        <headerContent>
+            <Button
+                icon="sap-icon://action"
+                tooltip="Go to next"
+                press="onNext"
+            />
+        </headerContent>
+        <content>
+            <SearchField
+                id="idSearch"
+                search="onSearch"
+            />
+            <List
+                id="idList"
+                items="{/fruits}"
+                itemPress="onItemPress"
+                mode="MultiSelect"
+                delete="onItemDelete"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <ToolbarSpacer />
+                        <Button
+                            tooltip="Delete"
+                            icon="sap-icon://delete"
+                            press="onDeleteItems"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+                <items>
+                    <ObjectListItem
+                        type="Navigation"
+                        title="{name}"
+                        intro="{healthBenefit}"
+                        number="{price}"
+                        numberUnit="{curr}"
+                        icon="{image}"
+                    >
+                        <attributes>
+                            <ObjectAttribute
+                                text="{taste}"
+                                title="Type"
+                            />
+                        </attributes>
+                        <firstStatus>
+                            <ObjectStatus
+                                text="{ path : 'availability',
+                                        formatter: '.formatter.getStatus'}"
+                                state="{ path: 'availability',
+                                         formatter: '.formatter.getStatusText'
+                            }"
+                            />
+                        </firstStatus>
+                    </ObjectListItem>
+
+                    <!-- DisplayListItem - Just display data on left and right corners -->
+                    <!-- <DisplayListItem
+                        label="Apple"
+                        value="Most powerful antibiotic"
+                    /> -->
+                    <!-- StandardListItem - Shows the data at top bottom, we can also add image/icon -->
+                    <!-- <StandardListItem
+                        title="Banana"
+                        description="Restores the energy instantly"
+                        icon="https://i.pinimg.com/1200x/2e/ba/f0/2ebaf0363abd19aba19c2395b29b6975.jpg"
+                    /> -->
+                    <!-- InputListItem - when we want to accept the input data from user -->
+                    <!-- <InputListItem>
+                        <content>
+                            <HBox alignContent="Stretch">
+                                <Label
+                                    text="How many pineapples you want?"
+                                    class="sapUiTinyMarginTop"
+                                />
+                                <Input width="30%" />
+                            </HBox>
+                        </content>
+                    </InputListItem> -->
+
+                    <!-- CustomListItem - when none of list item fullfil my purpose -->
+                    <!-- <CustomListItem>
+                        <content>
+                            <HBox
+                                alignContent="Stretch"
+                                alignItems="Center"
+                                class="sapUiMediumMarginBegin"
+                            >
+                                <Label text="Do you want Cash-on-Delivery?" />
+                                <Switch class="sapUiMediumMarginBegin" />
+                            </HBox>
+                        </content>
+                    </CustomListItem> -->
+                    <!-- ObjectListItem - Display business objects to the user -->
+                    <!-- <ObjectListItem
+                        title="Pineapple"
+                        intro="Amazing for glowing skin"
+                        icon="https://img.freepik.com/premium-vector/pineapple-icon-cute-image-isolated-pineapple-vector-illustration_118339-5226.jpg"
+                        number="150 Rs."
+                        numberUnit="per Kg"
+                    /> -->
+                    <!-- FeedListItem - social media kind of app -->
+                    <!-- <FeedListItem
+                        icon="https://hips.hearstapps.com/hmg-prod/images/republican-presidential-candidate-former-president-donald-news-photo-1721157463.jpg"
+                        text="Thank you everyone for make America great again!"
+                        timestamp="18th Nov"
+                        sender="Donald Trump"
+                    /> -->
+                    <!-- ActionListItem - create a clickable action -->
+                    <!-- <ActionListItem
+                        text="Order Now!"
+                        press="onNext"
+                    /> -->
+                </items>
+            </List>
+            <!-- <Button id="idBtnNext" text="Next" press="onNext"/> -->
+        </content>
+    </Page>
+</mvc:View>

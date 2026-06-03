@@ -1,0 +1,11 @@
+<!-- Root View -->
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="ey.sd.sls.controller.App"
+>
+    <!-- Worklist app -->
+    <!-- <App id="idAppCon"/> -->
+    <!-- Master app -->
+    <SplitApp id="idAppCon" />
+</mvc:View>

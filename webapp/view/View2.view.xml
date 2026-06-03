@@ -1,0 +1,138 @@
+<mvc:View
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:form="sap.ui.layout.form"
+    xmlns="sap.m"
+    controllerName="ey.sd.sls.controller.View2"
+>
+    <Page
+        title="View 2"
+        showNavButton="true"
+        navButtonPress="onBack"
+    >
+        <headerContent>
+            <Button
+                icon="sap-icon://action"
+                tooltip="Go to next"
+                press="onNext"
+            />
+        </headerContent>
+        <content>
+            <!-- <Button
+                id="idBtnBack"
+                text="Back"
+                press="onBack"
+            /> -->
+
+            <ObjectHeader
+                title="{name}"
+                icon="{image}"
+                intro="{healthBenefit}"
+                number="{price}"
+                numberUnit="{curr}"
+            />
+            <IconTabBar>
+                <items>
+                    <IconTabFilter
+                        text="More Info"
+                        icon="sap-icon://warning"
+                    >
+                        <core:Fragment
+                            fragmentName="ey.sd.sls.fragments.moreInfo"
+                            type="XML"
+                        />
+                        <!-- <form:SimpleForm id="idFormDetails">
+                            <form:content>
+                                <Label text="Name" />
+                                <Text text="{name}" />
+                                <Label text="Taste" />
+                                <Text text="{taste}" />
+                                <Label text="Price" />
+                                <Text text="{price} {curr}" />
+                                <Label text="Color" />
+                                <Text text="{color}" />
+                            </form:content>
+                        </form:SimpleForm> -->
+                    </IconTabFilter>
+                    <IconTabFilter
+                        text="Suppliers"
+                        icon="sap-icon://supplier"
+                    >
+                        <core:Fragment
+                            fragmentName="ey.sd.sls.fragments.supplier"
+                            type="XML"
+                        />
+                        <!-- <Table
+                            items="{/supplier}"
+                            itemPress="onItemPress"
+                        >
+                            <columns>
+                                <Column>
+                                    <header>
+                                        <Label text="Name" />
+                                    </header>
+                                </Column>
+                                <Column>
+                                    <header>
+                                        <Label text="City" />
+                                    </header>
+                                </Column>
+                                <Column
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <header>
+                                        <Label text="Contact" />
+                                    </header>
+                                </Column>
+                                <Column minScreenWidth="Tablet">
+                                    <header>
+                                        <Label text="Since When" />
+                                    </header>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Active">
+                                    <cells>
+                                        <Text text="{name}" />
+                                        <Input value="{city}" />
+                                        <Text text="{person} {contactNo}" />
+                                        <Text text="{sinceWhen}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table> -->
+                    </IconTabFilter>
+                    <IconTabFilter
+                        text="Cities"
+                        icon="sap-icon://home"
+                    >
+                        <VBox>
+                            <core:Fragment
+                                fragmentName="ey.sd.sls.fragments.cities"
+                                type="XML"
+                            />
+                        </VBox>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Save"
+                    icon="sap-icon://save"
+                    type="Accept"
+                    press="onSave"
+                />
+                <Button
+                    text="Cancel"
+                    icon="sap-icon://cancel"
+                    type="Reject"
+                    press="onCancel"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
